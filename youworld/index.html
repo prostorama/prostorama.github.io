@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>You World</title>
+<style>
+html,body{margin:0;height:100%;background:#ECEAE6}
+body{display:flex;justify-content:center;align-items:flex-start;-webkit-tap-highlight-color:transparent}
+#app{position:relative;width:100%;max-width:440px;aspect-ratio:2/3;margin:0 auto}
+#app img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.h{position:absolute;cursor:pointer;border-radius:14px}
+.h:active{background:rgba(0,0,0,.08)}
+body.hint .h{outline:2px dashed rgba(200,80,40,.55);background:rgba(200,80,40,.08)}
+#tip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font:14px/1.3 -apple-system,system-ui,sans-serif;color:#555;background:rgba(255,255,255,.9);padding:8px 14px;border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,.08);transition:opacity .4s}
+@media (min-aspect-ratio:2/3){#app{height:100vh;width:auto;aspect-ratio:2/3}}
+</style></head><body>
+<div id="app"><img id="img" alt="You World"></div>
+<div id="tip">Нажимайте на экран: вкладки, списки, карта</div>
+<script>
+// hotspots in source pixels (1024x1536): [x1,y1,x2,y2,target]
+const T={
+ d1:[[0,980,1024,1440,'z1'],[330,210,505,255,'l1'],[515,210,690,255,'l2'],[30,290,1000,940,'z1'],[140,1450,240,1530,'d1'],[460,1450,560,1530,'z1'],[780,1450,890,1530,'v2']],
+ z1:[[110,255,385,310,'l1'],[395,255,600,310,'l2'],[450,815,605,880,'z3'],[80,330,945,1360,'z2'],[150,1370,270,1460,'d1'],[450,1370,570,1460,'v1'],[755,1370,875,1460,'v2']],
+ z2:[[150,800,500,1210,'z3'],[170,135,850,210,'l1'],[200,1380,310,1460,'z1'],[455,1380,570,1460,'l2'],[710,1380,830,1460,'v2'],[130,230,895,1375,'z1']],
+ z3:[[350,455,610,515,'l2'],[670,815,990,875,'l2'],[410,1075,675,1135,'l2'],[140,1420,250,1510,'d1'],[450,1420,570,1510,'z1'],[770,1420,890,1510,'v2']],
+ l1:[[700,55,910,115,'d1'],[0,215,1024,265,'d1'],[50,415,980,500,'z3'],[120,1430,250,1510,'d1'],[450,1430,575,1510,'z1'],[775,1430,905,1510,'l2'],[930,55,990,115,'v2']],
+ l2:[[40,130,260,195,'l1'],[0,225,1024,265,'d1'],[50,465,990,530,'z3'],[140,1450,260,1530,'z1'],[450,1450,575,1530,'l1'],[765,1450,890,1530,'v2']],
+ v1:[[30,1275,995,1370,'z3'],[100,1400,260,1510,'d1'],[430,1400,600,1510,'u2'],[760,1400,930,1510,'v2'],[0,250,1024,300,'d1']],
+ u2:[[530,260,990,335,'u3'],[35,370,990,480,'z3'],[100,1415,290,1520,'d1'],[420,1415,600,1520,'u2'],[740,1415,920,1520,'v2']],
+ u3:[[230,208,505,275,'u2'],[150,1385,360,1500,'d1'],[420,1385,600,1500,'u2'],[670,1385,860,1500,'v2']],
+ v2:[[320,262,570,305,'https://www.instagram.com/prosto___rama/'],[140,830,885,890,'u3'],[140,1145,885,1205,'u2'],[150,1360,350,1470,'d1'],[420,1360,600,1470,'u2'],[680,1360,870,1470,'v2'],[140,370,380,480,'l1'],[400,370,630,480,'l2'],[140,1268,885,1330,'d1']]
+};
+const app=document.getElementById('app'),img=document.getElementById('img');
+Object.keys(T).forEach(k=>{const i=new Image();i.src='s/'+k+'.jpg'});
+function show(k){if(!T[k])k='d1';img.src='s/'+k+'.jpg';app.querySelectorAll('.h').forEach(e=>e.remove());
+ T[k].slice().sort((a,b)=>(b[2]-b[0])*(b[3]-b[1])-(a[2]-a[0])*(a[3]-a[1])).forEach(([x1,y1,x2,y2,t])=>{const d=document.createElement('div');d.className='h';
+  Object.assign(d.style,{left:x1/10.24+'%',top:y1/15.36+'%',width:(x2-x1)/10.24+'%',height:(y2-y1)/15.36+'%'});
+  d.onclick=e=>{e.stopPropagation();if(t.startsWith('http'))window.open(t,'_blank');else location.hash=t};app.appendChild(d)});}
+window.onhashchange=()=>show(location.hash.slice(1));show(location.hash.slice(1));
+app.addEventListener('click',()=>{document.body.classList.add('hint');setTimeout(()=>document.body.classList.remove('hint'),900)});
+setTimeout(()=>document.getElementById('tip').style.opacity=0,4000);
+</script></body></html>
